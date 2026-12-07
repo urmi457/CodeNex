@@ -1,0 +1,33 @@
+=== Phase 1-2: Lexical and Syntax Analysis ===
+Parsing completed successfully.
+
+=== Abstract Syntax Tree ===
+Program
+  Declaration: int x (line 2)
+    Initial value:
+      IntLiteral: 1
+  If (line 3)
+    Condition:
+      BinaryOp: >
+        Identifier: x
+        IntLiteral: 0
+    Then:
+      Block (line 3)
+        Declaration: int inside (line 4)
+          Initial value:
+            IntLiteral: 10
+        Print (line 5)
+          Identifier: inside
+  Print (line 7)
+    Identifier: inside
+
+=== Phase 3: Semantic Analysis ===
+Semantic error (line 7): scope violation: variable 'inside' is used outside the block where it was declared (declared at line 4)
+
+=== Symbol Table ===
+Name         Type    Scope   Level   Line   TAC name    
+------------------------------------------------------
+x            int     0       0       2      x           
+inside       int     1       1       4      inside      
+
+Compilation failed: 1 semantic error(s).

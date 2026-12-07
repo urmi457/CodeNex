@@ -1,0 +1,30 @@
+=== Phase 1-2: Lexical and Syntax Analysis ===
+Parsing completed successfully.
+
+=== Abstract Syntax Tree ===
+Program
+  Declaration: int count (line 2)
+  Declaration: bool flag (line 3)
+  Declaration: float price (line 4)
+  Assignment: count (line 5)
+    FloatLiteral: 3.75
+  Assignment: flag (line 6)
+    Identifier: count
+  Assignment: count (line 7)
+    Identifier: flag
+  Assignment: price (line 8)
+    IntLiteral: 10
+
+=== Phase 3: Semantic Analysis ===
+Semantic error (line 5): invalid assignment: cannot assign a value of type float to int variable 'count'
+Semantic error (line 6): invalid assignment: cannot assign a value of type int to bool variable 'flag'
+Semantic error (line 7): invalid assignment: cannot assign a value of type bool to int variable 'count'
+
+=== Symbol Table ===
+Name         Type    Scope   Level   Line   TAC name    
+------------------------------------------------------
+count        int     0       0       2      count       
+flag         bool    0       0       3      flag        
+price        float   0       0       4      price       
+
+Compilation failed: 3 semantic error(s).

@@ -1,0 +1,21 @@
+/* Nested blocks, scopes, logical operators and if without else */
+int count = 0;
+int limit = 5;
+bool done = false;
+float total = 0;
+while (count < limit && !done) {
+    int square = count * count;
+    total = total + square;
+    if (square >= 9) {
+        done = true;
+    }
+    count = count + 1;
+}
+{
+    int count = 100;
+    print count;
+}
+if (count != limit || done) {
+    print total;
+}
+print count;

@@ -1,0 +1,41 @@
+=== Phase 1-2: Lexical and Syntax Analysis ===
+Parsing completed successfully.
+
+=== Abstract Syntax Tree ===
+Program
+  Declaration: bool b (line 2)
+    Initial value:
+      BinaryOp: +
+        IntLiteral: 5
+        FloatLiteral: 3.20
+  Declaration: int n (line 3)
+    Initial value:
+      FloatLiteral: 2.50
+  Declaration: float f (line 4)
+    Initial value:
+      BoolLiteral: true
+  Declaration: int ok (line 5)
+    Initial value:
+      IntLiteral: 7
+  Declaration: bool same (line 6)
+    Initial value:
+      BinaryOp: ==
+        Identifier: ok
+        BoolLiteral: true
+
+=== Phase 3: Semantic Analysis ===
+Semantic error (line 2): type mismatch: cannot initialize bool variable 'b' with a value of type float
+Semantic error (line 3): type mismatch: cannot initialize int variable 'n' with a value of type float
+Semantic error (line 4): type mismatch: cannot initialize float variable 'f' with a value of type bool
+Semantic error (line 6): type mismatch: cannot compare int with bool using '=='
+
+=== Symbol Table ===
+Name         Type    Scope   Level   Line   TAC name    
+------------------------------------------------------
+b            bool    0       0       2      b           
+n            int     0       0       3      n           
+f            float   0       0       4      f           
+ok           int     0       0       5      ok          
+same         bool    0       0       6      same        
+
+Compilation failed: 4 semantic error(s).

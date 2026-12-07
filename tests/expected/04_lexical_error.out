@@ -1,0 +1,8 @@
+=== Phase 1-2: Lexical and Syntax Analysis ===
+Lexical error (line 3): invalid identifier '2count' (identifiers cannot start with a digit)
+Syntax error (near line 3): unexpected ';', expecting identifier
+Lexical error (line 4): invalid character '@'
+Syntax error (near line 4): unexpected integer literal
+Lexical error (line 5): invalid character '$'
+
+Compilation failed: 3 lexical error(s), 2 syntax error(s).

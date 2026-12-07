@@ -1,0 +1,88 @@
+=== Phase 1-2: Lexical and Syntax Analysis ===
+Parsing completed successfully.
+
+=== Abstract Syntax Tree ===
+Program
+  Declaration: int a (line 2)
+  Declaration: int b (line 3)
+  Declaration: int c (line 4)
+  Assignment: a (line 5)
+    IntLiteral: 5
+  Assignment: b (line 6)
+    IntLiteral: 10
+  Assignment: c (line 7)
+    BinaryOp: +
+      Identifier: a
+      BinaryOp: *
+        Identifier: b
+        IntLiteral: 2
+  Print (line 8)
+    Identifier: c
+  Declaration: float avg (line 9)
+    Initial value:
+      BinaryOp: /
+        BinaryOp: +
+          BinaryOp: +
+            Identifier: a
+            Identifier: b
+          Identifier: c
+        FloatLiteral: 3.00
+  Print (line 10)
+    Identifier: avg
+  Declaration: int r (line 11)
+    Initial value:
+      BinaryOp: %
+        Identifier: b
+        IntLiteral: 3
+  Declaration: int neg (line 12)
+    Initial value:
+      BinaryOp: +
+        UnaryOp: -
+          Identifier: a
+        BinaryOp: *
+          BinaryOp: -
+            Identifier: b
+            Identifier: c
+          IntLiteral: 2
+  Print (line 13)
+    Identifier: r
+  Print (line 14)
+    Identifier: neg
+
+=== Phase 3: Semantic Analysis ===
+
+=== Symbol Table ===
+Name         Type    Scope   Level   Line   TAC name    
+------------------------------------------------------
+a            int     0       0       2      a           
+b            int     0       0       3      b           
+c            int     0       0       4      c           
+avg          float   0       0       9      avg         
+r            int     0       0       11     r           
+neg          int     0       0       12     neg         
+
+No semantic errors.
+
+=== Phase 4: Three Address Code ===
+    a = 5
+    b = 10
+    t1 = b * 2
+    t2 = a + t1
+    c = t2
+    print c
+    t3 = a + b
+    t4 = t3 + c
+    t5 = t4 / 3.0
+    avg = t5
+    print avg
+    t6 = b % 3
+    r = t6
+    t7 = -a
+    t8 = b - c
+    t9 = t8 * 2
+    t10 = t7 + t9
+    neg = t10
+    print r
+    print neg
+
+Compilation successful.

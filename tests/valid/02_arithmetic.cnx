@@ -1,0 +1,14 @@
+/* Arithmetic, operator precedence, float and modulo */
+int a;
+int b;
+int c;
+a = 5;
+b = 10;
+c = a + b * 2;
+print c;
+float avg = (a + b + c) / 3.0;
+print avg;
+int r = b % 3;
+int neg = -a + (b - c) * 2;
+print r;
+print neg;

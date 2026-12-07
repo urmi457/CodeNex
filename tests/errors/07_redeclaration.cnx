@@ -1,0 +1,8 @@
+// Semantic error: declaring the same name twice in one scope
+int x;
+float x;
+{
+    int x;
+    bool y;
+    bool y;
+}

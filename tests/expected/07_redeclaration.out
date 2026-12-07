@@ -1,0 +1,24 @@
+=== Phase 1-2: Lexical and Syntax Analysis ===
+Parsing completed successfully.
+
+=== Abstract Syntax Tree ===
+Program
+  Declaration: int x (line 2)
+  Declaration: float x (line 3)
+  Block (line 4)
+    Declaration: int x (line 5)
+    Declaration: bool y (line 6)
+    Declaration: bool y (line 7)
+
+=== Phase 3: Semantic Analysis ===
+Semantic error (line 3): redeclaration of 'x' (already declared at line 2 in the same scope)
+Semantic error (line 7): redeclaration of 'y' (already declared at line 6 in the same scope)
+
+=== Symbol Table ===
+Name         Type    Scope   Level   Line   TAC name    
+------------------------------------------------------
+x            int     0       0       2      x           
+x            int     1       1       5      x_1         
+y            bool    1       1       6      y           
+
+Compilation failed: 2 semantic error(s).

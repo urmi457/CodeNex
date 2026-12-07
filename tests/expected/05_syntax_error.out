@@ -1,0 +1,6 @@
+=== Phase 1-2: Lexical and Syntax Analysis ===
+Syntax error (near line 4): unexpected identifier, expecting ';' or '='
+Syntax error (near line 5): unexpected '{'
+Syntax error (near line 7): unexpected '}'
+
+Compilation failed: 0 lexical error(s), 3 syntax error(s).

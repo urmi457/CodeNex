@@ -1,0 +1,11 @@
+// Semantic error: operators used with the wrong operand types
+int a = 4;
+int b = 2;
+bool t = true;
+bool r1 = a && b;
+int r2 = t + 1;
+bool r3 = !a;
+float x = 7.5 % 2;
+while (a) {
+    a = a - 1;
+}
