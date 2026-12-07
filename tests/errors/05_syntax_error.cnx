@@ -1,0 +1,8 @@
+// Syntax errors: missing semicolon, missing parenthesis
+int x;
+int y
+x = 10;
+if (x > 5 {
+    print x;
+}
+y = 3;

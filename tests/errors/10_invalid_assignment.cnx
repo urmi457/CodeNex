@@ -1,0 +1,8 @@
+// Semantic error: assigning a value of the wrong type to a variable
+int count;
+bool flag;
+float price;
+count = 3.75;
+flag = count;
+count = flag;
+price = 10;

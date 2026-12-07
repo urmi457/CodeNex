@@ -1,0 +1,6 @@
+// Semantic error: initializing a variable with a value of the wrong type
+bool b = 5 + 3.2;
+int n = 2.5;
+float f = true;
+int ok = 7;
+bool same = ok == true;

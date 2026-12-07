@@ -1,0 +1,7 @@
+// Semantic error: using a variable outside the block that declared it
+int x = 1;
+if (x > 0) {
+    int inside = 10;
+    print inside;
+}
+print inside;

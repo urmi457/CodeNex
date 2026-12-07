@@ -1,0 +1,9 @@
+// Check whether a number is even or odd
+int number = 17;
+bool is_even = number % 2 == 0;
+
+if (is_even) {
+    print 0;
+} else {
+    print 1;
+}

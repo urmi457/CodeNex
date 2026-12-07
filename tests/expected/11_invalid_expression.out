@@ -1,0 +1,62 @@
+=== Phase 1-2: Lexical and Syntax Analysis ===
+Parsing completed successfully.
+
+=== Abstract Syntax Tree ===
+Program
+  Declaration: int a (line 2)
+    Initial value:
+      IntLiteral: 4
+  Declaration: int b (line 3)
+    Initial value:
+      IntLiteral: 2
+  Declaration: bool t (line 4)
+    Initial value:
+      BoolLiteral: true
+  Declaration: bool r1 (line 5)
+    Initial value:
+      BinaryOp: &&
+        Identifier: a
+        Identifier: b
+  Declaration: int r2 (line 6)
+    Initial value:
+      BinaryOp: +
+        Identifier: t
+        IntLiteral: 1
+  Declaration: bool r3 (line 7)
+    Initial value:
+      UnaryOp: !
+        Identifier: a
+  Declaration: float x (line 8)
+    Initial value:
+      BinaryOp: %
+        FloatLiteral: 7.50
+        IntLiteral: 2
+  While (line 9)
+    Condition:
+      Identifier: a
+    Body:
+      Block (line 9)
+        Assignment: a (line 10)
+          BinaryOp: -
+            Identifier: a
+            IntLiteral: 1
+
+=== Phase 3: Semantic Analysis ===
+Semantic error (line 5): invalid expression: logical operator '&&' needs bool operands, got int and int
+Semantic error (line 6): invalid expression: operator '+' cannot be applied to bool and int
+Semantic error (line 7): invalid expression: operator '!' needs a bool operand, got int
+Semantic error (line 8): invalid expression: operator '%' needs int operands, got float and int
+Semantic error (line 9): condition of 'while' must be bool, got int
+
+=== Symbol Table ===
+Name         Type    Scope   Level   Line   TAC name    
+------------------------------------------------------
+a            int     0       0       2      a           
+b            int     0       0       3      b           
+t            bool    0       0       4      t           
+r1           bool    0       0       5      r1          
+r2           int     0       0       6      r2          
+r3           bool    0       0       7      r3          
+x            float   0       0       8      x           
+
+Compilation failed: 5 semantic error(s).
